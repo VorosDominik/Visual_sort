@@ -1,26 +1,49 @@
 <template>
-  <img alt="Vue logo" src="./assets/logo.png">
-  <HelloWorld msg="Welcome to Your Vue.js App"/>
+ <div class="container">
+    <button @click="generateArray">Új tömb</button>
+
+    <div class="bars">
+      <div
+        v-for="(value, index) in array"
+        :key="index"
+        class="bar"
+        :style="{ height: value + 'px' }"
+      />
+    </div>
+  </div>
 </template>
 
-<script>
-import HelloWorld from './components/HelloWorld.vue'
 
-export default {
-  name: 'App',
-  components: {
-    HelloWorld
-  }
+<script setup>
+import { ref } from "vue"
+
+const array = ref([])
+const size = 30
+
+function generateArray() {
+  array.value = Array.from({ length: size }, () =>
+    Math.floor(Math.random() * 100) + 5
+  )
 }
+
+generateArray()
 </script>
 
+
 <style>
-#app {
-  font-family: Avenir, Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-align: center;
-  color: #2c3e50;
-  margin-top: 60px;
+.container {
+  padding: 20px;
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  height: 300px;
+  gap: 4px;
+}
+
+.bar {
+  width: 10px;
+  background: #42b883;
 }
 </style>
