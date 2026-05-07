@@ -6,7 +6,8 @@
       class="bar"
       :class="{
         comparing: comparing.includes(index),
-        fixed: fixed.includes(index)
+        fixed: fixed.includes(index),
+        swapped: swapped && comparing.includes(index)
       }"
       :style="{ height: value + 'px' }"
     />
@@ -27,6 +28,10 @@ defineProps({
   fixed: {
     type: Array,
     default: () => []
+  },
+  swapped: {
+    type: Boolean,
+    default: false
   }
 })
 </script>
@@ -51,5 +56,9 @@ defineProps({
 
 .bar.comparing {
   background: #ff6b6b;
+}
+
+.bar.swapped {
+  background: #3498db;
 }
 </style>
