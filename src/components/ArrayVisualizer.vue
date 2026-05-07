@@ -4,6 +4,10 @@
       v-for="(value, index) in array"
       :key="index"
       class="bar"
+      :class="{
+        comparing: comparing.includes(index),
+        fixed: fixed.includes(index)
+      }"
       :style="{ height: value + 'px' }"
     />
   </div>
@@ -13,6 +17,14 @@
 /* eslint-disable */
 defineProps({
   array: {
+    type: Array,
+    default: () => []
+  },
+  comparing: {
+    type: Array,
+    default: () => []
+  },
+  fixed: {
     type: Array,
     default: () => []
   }
@@ -29,8 +41,15 @@ defineProps({
 
 .bar {
   width: 10px;
-  background: #42b883;
-  transition: height 0.3s ease;
+  background: #f1c40f;
+  transition: height 0.3s ease, background 0.2s ease;
 }
 
+.bar.fixed {
+  background: #2ecc71;
+}
+
+.bar.comparing {
+  background: #ff6b6b;
+}
 </style>
